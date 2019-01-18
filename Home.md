@@ -1,7 +1,5 @@
 # Omega Juno
 
-My findings:
-
 ### Resources
 Alpha Juno-2 owner's manual: http://www.synthfool.com/docs/Roland/Juno_Series/Roland_Alpha_Juno_2.pdf
 
