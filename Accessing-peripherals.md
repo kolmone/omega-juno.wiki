@@ -5,6 +5,14 @@ The addresses of important peripherals and their usage are described below.
 ### 0x8000 - 0x8008: LCD
 Communication with the LCD is handled entirely by the IC18 gate array. The first byte the MCU writes defines the location to which data will be written in the LCD's internal memory. The following 8 bytes are then written to that location. See LCD page for more details (todo).
 
-### 0xe000 - 0xe7ff: Cartridge port
-Simple read/write bus - the cartridge has a 2kB address space, which the MCU can read and write as needed. One patch ('tone' in Rolandian) can stored in 32 bytes, so the cartridge can store 64 patches.
+### 0x6000 - 0x67ff: Preset RAM
+2kB storage for user preset storage (the 'MEMORY' category on the front panel). One tone can stored in 32 bytes, so the RAM can store 64 presets.
 
+### 0xe000 - 0xe7ff: Cartridge port
+Simple read/write bus - the cartridge has a 2kB address space, which the MCU can read from and write to as needed. As with the preset RAM, this can hold 64 presets.
+
+### 0xb000: Analog-to-digital converter
+The MCU controls which of the A/D converter's inputs (pitch bender, modulation, aftertouch, expression pedal) is sampled by writing a value into this address. After some time the MCU can read the converted value from the same address.
+
+### 0x90000 - 0x900ff: Digital-to-analog converter & analog sample-and-hold
+This is one of the MCU's primary interfaces to the actual synthesizer, as this is how the various control values for the VCFs and VCAs are converted from digital representation to the analog world. The addressing here is a bit more complex, and to achieve higher precision D/A conversion the four least significant bits of the address bus are combined with the 8-bit data bus value into a single 12-bit value. See D/A conversion page for more details (todo).
