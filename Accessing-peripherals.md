@@ -6,10 +6,13 @@ The addresses of important peripherals and their usage are described below.
 Communication with the LCD is handled entirely by the IC18 gate array. The first byte the MCU writes defines the location to which data will be written in the LCD's internal memory. The following 8 bytes are then written to that location. See LCD page for more details (todo).
 
 ### 0x6000 - 0x67ff: Preset RAM
-2kB storage for user preset storage (the 'MEMORY' category on the front panel). One tone can stored in 32 bytes, so the RAM can store 64 presets.
+2kB storage for user preset storage (the 'MEMORY' category on the front panel). One tone can stored in 31 bytes, and the RAM stores 64 presets.
 
 ### 0xe000 - 0xe7ff: Cartridge port
 Simple read/write bus - the cartridge has a 2kB address space, which the MCU can read from and write to as needed. As with the preset RAM, this can hold 64 presets.
+
+### 0xa000: Panel buttons
+Panel buttons are read by the MCU one row at a time (T0-T3 in the service notes). The MCU writes the identifier for the row it wants to read, and then by reading the same address it receives the status of that row. The read value is active high.
 
 ### 0xb000: Analog-to-digital converter
 The MCU controls which of the A/D converter's inputs (pitch bender, modulation, aftertouch, expression pedal) is sampled by writing a value into this address. After some time the MCU can read the converted value from the same address.
