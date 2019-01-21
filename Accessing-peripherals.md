@@ -12,7 +12,7 @@ Communication with the LCD is handled entirely by the IC18 gate array. The first
 This is one of the MCU's primary interfaces to the actual synthesizer, as this is how the various control values for the VCFs and VCAs are converted from digital representation to the analog world. The addressing here is a bit more complex, and to achieve higher precision D/A conversion the four least significant bits of the address bus are combined with the 8-bit data bus value into a single 12-bit value. See D/A conversion page for more details (todo).
 
 ### 0xa000: Panel buttons
-Panel buttons are read by the MCU one row at a time (T0-T3 in the service notes). The MCU writes the identifier for the row it wants to read, and then by reading the same address it receives the status of that row. The read value is active high.
+Panel buttons are read by the MCU one row at a time (T0-T3 in the service notes). The MCU writes the identifier for the row it wants to read, and then by reading the same address it receives the status of that row. The read value is active high - when a button is pressed, the corresponding bit is '1'.
 
 ### 0xb000: Analog-to-digital converter
 The MCU controls which of the A/D converter's inputs (pitch bender, modulation, aftertouch, expression pedal) is sampled by writing a value into this address. After some time the MCU can read the converted value from the same address.
