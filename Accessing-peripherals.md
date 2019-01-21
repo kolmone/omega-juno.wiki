@@ -21,7 +21,7 @@ The MCU controls which of the A/D converter's inputs (pitch bender, modulation, 
 This address range is used to control the various oscillator parameters, from oscillator waveforms and pulse width to pitch.
 
 ### 0xd000: Latch IC13
-This latch is used to hold various values. The MCU simply writes a byte of data to the address with each bit representing a specific functionality, and the latch keeps those values at its output. The latch outputs control the front panel LEDs, chorus (on/off), high pass filter state and the 'bender clock' used to increase pitch bend precision.
+This latch is used to hold various values with no relation to each other. The MCU simply writes a byte of data to the address with each bit representing a specific functionality, and the latch keeps those values at its output. The latch outputs control the front panel LEDs, chorus (on/off), high pass filter state and the 'bender clock' used to increase pitch bend precision.
 
 ### 0xe000 - 0xe7ff: Cartridge port
 Simple read/write bus - the cartridge has a 2kB address space, which the MCU can read from and write to as needed. As with the preset RAM, this can hold 64 presets.
