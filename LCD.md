@@ -1,7 +1,7 @@
 The 16-character LCD module used in the Alpha Juno is the Sharp LM16155, which is based on the [Hitachi HD44780 controller](https://en.wikipedia.org/wiki/Hitachi_HD44780_LCD_controller). The datasheet for the LCD module can be found for example [here](https://www.hobbielektronika.hu/forum/getfile.php?id=214400).
 
 # Accessing the LCD
-Communication with the LCD is handled by the custom IC18 gate array, with which the MCU itself communicates. From the MCU's perspective the LCD is a write-only device appearing at addresses from 0x8000 to 0x8008. The accesses are also strictly formed: the MCU always writes data to all nine locations, after which it waits a while for the display to be updated. The value at address 0x8000 seems to be always written to the LCD, while the values at addresses 0x8001-0x8008 are only written if their most significant bit is '0'.
+Communication with the LCD is handled by the custom IC18 gate array, with which the MCU itself communicates. From the MCU's perspective the LCD is a write-only device appearing at addresses from 0x8000 to 0x8008. The accesses are also strictly formed: the MCU always writes data to all nine locations, after which it waits a while for the display to be updated. The value at address 0x8000 seems to be always written to the LCD, while the values at addresses 0x8001-0x8008 are only written if their most significant bit is '0' (to be clarified).
 
 Despite visually being one 16-character line, text on the display is considered as two rows of eight characters. Each row has eight visible characters and eight additional characters that can be shown by shifting the display.
 
