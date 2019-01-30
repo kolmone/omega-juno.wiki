@@ -6,7 +6,7 @@ Communication with the LCD is handled by the custom IC18 gate array, with which 
 Despite visually being one 16-character line, text on the display is considered as two rows of eight characters. Each row has eight visible characters and eight additional characters that can be shown by shifting the display.
 
 ## Example of writing text to the LCD
-To write the text '**ALPHA-JUNO-2**' on the LCD, the following procedure should be followed:
+To write the text '\*\*ALPHA-JUNO-2\*\*' on the LCD, the following procedure should be followed:
 * Write 0x80 to 0x8000. This command will set the LCD RAM write address to first character of display.
 * Write characters '**ALPHA-' to addresses 0x8001 to 0x8008
 * Wait for IC18 to send data to the LCD (around 50us)
